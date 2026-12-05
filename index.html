@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hostelito Cozumel — Hotel y Hostal</title>
+<link rel="icon" href="assets/logo.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F1EA}
+a{color:#23271F;text-decoration:none}a:hover{color:#5D6B4F}
+.hx-hero{background-image:url(assets/room_doble.jpg);background-size:cover;background-position:center 45%}
+.hx-glass{background:rgba(255,255,255,.14);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);border:1px solid rgba(255,255,255,.28)}
+.hx-glass-l{background:rgba(245,241,234,.78);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.6)}
+.hx-up{animation:hxUp .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes hxUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.hx-room img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.hx-room:hover img{transform:scale(1.05)}
+.hx-link{border-bottom:1px solid #B39B6E;padding-bottom:4px;letter-spacing:2px;font-size:12px;font-weight:600}
+input,select,button{font-family:inherit}
+@media (max-width:760px){.hx-nav,.hx-rail,.hx-side{display:none!important}.hx-book{border-radius:28px!important;padding:14px!important}.hx-book label{border-right:none!important}}
+</style>
+
+<script src="dc.js"></script>
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+<div style="font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #23271F; background: #F5F1EA; min-width: 0; position: relative; font-weight: 400">
+
+<section id="inicio" style="padding: 16px 16px 0">
+<div class="hx-hero" style="position: relative; border-radius: 32px; overflow: hidden; min-height: 760px; display: flex; flex-direction: column">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(100deg, rgba(24,27,21,.82) 0%, rgba(24,27,21,.55) 42%, rgba(24,27,21,.12) 100%)"></div>
+
+<header style="position: relative; z-index: 3; display: flex; align-items: center; gap: 14px; padding: 22px 26px; flex-wrap: wrap">
+<a href="#inicio" class="hx-glass-l" aria-label="Hostelito Cozumel" style="border-radius: 999px; padding: 8px 18px; display: flex; align-items: center"><img src="assets/logo.png" alt="Hostelito Hotel Cozumel" style="height: 38px; display: block"></a>
+<nav class="hx-glass hx-nav" style="margin: 0 auto; border-radius: 999px; padding: 6px; display: flex; gap: 4px; flex-wrap: wrap">
+<a href="#inicio" style="background: #F5F1EA; color: #23271F; border-radius: 999px; padding: 10px 18px; font-size: 14px; font-weight: 500">{{t.nHome}}</a>
+<a href="#habitaciones" style="color: #FFFFFF; border-radius: 999px; padding: 10px 18px; font-size: 14px">{{t.nRooms}}</a>
+<a href="#experiencias" style="color: #FFFFFF; border-radius: 999px; padding: 10px 18px; font-size: 14px">{{t.nExp}}</a>
+<a href="#ubicacion" style="color: #FFFFFF; border-radius: 999px; padding: 10px 18px; font-size: 14px">{{t.nLoc}}</a>
+<a href="admin.html" style="color: #FFFFFF; border-radius: 999px; padding: 10px 18px; font-size: 14px">Admin</a>
+</nav>
+<div class="hx-glass" style="border-radius: 999px; padding: 4px; display: flex; gap: 2px">
+<button type="button" onClick="{{setEs}}" style="{{esStyle}}">ES</button>
+<button type="button" onClick="{{setEn}}" style="{{enStyle}}">EN</button>
+</div>
+<a href="#reservar" style="display: flex; align-items: center; gap: 12px; background: #23271F; color: #FFFFFF; border-radius: 999px; padding: 6px 6px 6px 20px; font-size: 14px; font-weight: 500">{{t.book}}<span style="width: 36px; height: 36px; border-radius: 50%; background: #F5F1EA; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#23271F" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
+</header>
+
+<div style="position: relative; z-index: 2; flex: 1; display: flex; gap: 24px; padding: 30px 26px 0 26px; flex-wrap: wrap">
+<div class="hx-glass hx-rail" style="flex: 0 0 auto; align-self: flex-start; border-radius: 999px; padding: 8px; display: flex; flex-direction: column; gap: 6px">
+<a href="#inicio" aria-label="Inicio" style="width: 44px; height: 44px; border-radius: 50%; background: #F5F1EA; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#23271F" stroke-width="1.6"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
+<a href="#habitaciones" aria-label="Habitaciones" style="width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.6"><path d="M3 18V8M21 18v-5a3 3 0 0 0-3-3H10v8M3 14h18M6.5 11.5a1.5 1.5 0 1 0 0-.01"/></svg></a>
+<a href="#experiencias" aria-label="Alberca" style="width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.6"><path d="M2 18c2 0 2-1.5 4-1.5S8 18 10 18s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M8 15V5a2 2 0 0 1 4 0M16 15V5a2 2 0 0 0-4 0M8 9h8"/></svg></a>
+<a href="#ubicacion" aria-label="Ubicación" style="width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.6"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></a>
+<a href="{{waPlain}}" target="_blank" aria-label="WhatsApp" style="width: 44px; height: 44px; border-radius: 50%; background: #25D366; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.4z"/></svg></a>
+</div>
+<div class="hx-up" style="flex: 1 1 520px; min-width: 0; color: #FFFFFF; padding-top: 18px">
+<div style="font-size: 12px; letter-spacing: 3px; font-weight: 500; color: #E3DBCC">{{t.kicker}}</div>
+<h1 style="font-size: clamp(48px, 6.4vw, 92px); line-height: 1.02; font-weight: 300; letter-spacing: -2px; margin: 18px 0 22px; max-width: 760px">{{t.h1a}} <span style="color: #D9C49A; font-weight: 400">{{t.h1b}}</span></h1>
+<p style="font-size: 18px; line-height: 1.7; max-width: 470px; margin: 0 0 30px; color: #ECE7DE; font-weight: 300">{{t.heroSub}}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center">
+<a href="#habitaciones" style="display: flex; align-items: center; gap: 12px; background: #F5F1EA; color: #23271F; border-radius: 999px; padding: 6px 6px 6px 22px; font-size: 15px; font-weight: 500">{{t.seeRooms}}<span style="width: 40px; height: 40px; border-radius: 50%; background: #23271F; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+<a href="#detalle" style="display: flex; align-items: center; gap: 12px; color: #FFFFFF; font-size: 15px"><span class="hx-glass" style="width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M8 5v14l11-7z"/></svg></span>{{t.watch}}</a>
+</div>
+</div>
+<div class="hx-side" style="flex: 0 1 180px; align-self: flex-start; padding-top: 24px; border-left: 1px solid rgba(255,255,255,.5); padding-left: 18px; color: #FFFFFF; font-size: 12px; letter-spacing: 2.5px; line-height: 2.2; font-weight: 600; text-shadow: 0 1px 8px rgba(0,0,0,.45)">{{t.side1}}<br>{{t.side2}}<br>{{t.side3}}<br>{{t.side4}}</div>
+</div>
+
+<div style="position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 14px; padding: 30px 26px 26px; align-items: flex-end">
+<div class="hx-glass-l" style="flex: 1 1 420px; border-radius: 26px; padding: 12px; display: flex; gap: 16px; align-items: center">
+<img src="{{feat.img}}" alt="{{feat.name}}" style="width: 150px; height: 120px; object-fit: cover; border-radius: 18px; display: block; flex: none">
+<div style="flex: 1; min-width: 0">
+<div style="font-size: 11px; letter-spacing: 2px; font-weight: 600; color: #5D6B4F">{{t.featured}}</div>
+<div style="font-size: 22px; font-weight: 500; margin: 4px 0 2px">{{feat.name}}</div>
+<div style="font-size: 14px; color: #5A5F55">{{feat.line}}</div>
+<div style="display: flex; align-items: center; gap: 10px; margin-top: 10px"><span style="font-size: 13px; font-weight: 600">{{featIdx}}</span><span style="flex: 1; height: 2px; background: #E3DBCC; border-radius: 2px; position: relative"><span style="{{featBar}}"></span></span></div>
+</div>
+<div style="display: flex; gap: 8px; padding-right: 6px">
+<button type="button" aria-label="Anterior" onClick="{{featPrev}}" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #CFC5B3; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#23271F" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+<button type="button" aria-label="Siguiente" onClick="{{featNext}}" style="width: 44px; height: 44px; border-radius: 50%; border: none; background: #23271F; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+</div>
+</div>
+<div class="hx-glass-l" style="flex: 1 1 360px; border-radius: 26px; padding: 22px 26px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px">
+<div><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5D6B4F" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div style="font-size: 26px; font-weight: 500; margin-top: 6px">2005</div><div style="font-size: 13px; color: #5A5F55">{{t.st1}}</div></div>
+<div><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5D6B4F" stroke-width="1.5"><path d="M2 18c2 0 2-1.5 4-1.5S8 18 10 18s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M2 13c2 0 2-1.5 4-1.5S8 13 10 13s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/></svg><div style="font-size: 26px; font-weight: 500; margin-top: 6px">2</div><div style="font-size: 13px; color: #5A5F55">{{t.st2}}</div></div>
+<div><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5D6B4F" stroke-width="1.5"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div style="font-size: 26px; font-weight: 500; margin-top: 6px">250 m</div><div style="font-size: 13px; color: #5A5F55">{{t.st3}}</div></div>
+</div>
+<a href="{{waPlain}}" target="_blank" style="flex: 0 1 250px; background: #23271F; color: #FFFFFF; border-radius: 26px; padding: 20px 22px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center"><img src="assets/v_sunset.jpg" alt="" style="width: 46px; height: 46px; border-radius: 50%; object-fit: cover"><span style="width: 40px; height: 40px; border-radius: 50%; background: #F5F1EA; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#23271F" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></span></div>
+<div style="font-size: 17px; font-weight: 500; line-height: 1.35">{{t.waCard}}</div>
+<div style="font-size: 13px; color: #B9B6AC">+52 987 878 5356</div>
+</a>
+</div>
+</div>
+</section>
+
+<section id="reservar" style="max-width: 1240px; margin: 28px auto 0; padding: 0 24px">
+<div class="hx-book" style="background: #FFFFFF; border-radius: 999px; padding: 10px 10px 10px 34px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; box-shadow: 0 24px 60px rgba(35,39,31,.08)">
+<label style="flex: 1 1 140px; display: flex; flex-direction: column; gap: 2px; padding: 8px 14px; border-right: 1px solid #ECE6DB; font-size: 13px; font-weight: 600">{{t.cin}}<input type="date" value="{{checkIn}}" onChange="{{onIn}}" style="border: none; padding: 0; font-size: 14px; color: #5A5F55; background: transparent; outline: none"></label>
+<label style="flex: 1 1 140px; display: flex; flex-direction: column; gap: 2px; padding: 8px 14px; border-right: 1px solid #ECE6DB; font-size: 13px; font-weight: 600">{{t.cout}}<input type="date" value="{{checkOut}}" onChange="{{onOut}}" style="border: none; padding: 0; font-size: 14px; color: #5A5F55; background: transparent; outline: none"></label>
+<label style="flex: 1 1 140px; display: flex; flex-direction: column; gap: 2px; padding: 8px 14px; border-right: 1px solid #ECE6DB; font-size: 13px; font-weight: 600">{{t.roomL}}<select value="{{room}}" onChange="{{onRoom}}" style="border: none; padding: 0; font-size: 14px; color: #5A5F55; background: transparent; outline: none"><template data-scfor list="{{rooms}}" as="r" hint-placeholder-count="4"><option value="{{r.id}}">{{r.name}}</option></template></select></label>
+<label style="flex: 1 1 100px; display: flex; flex-direction: column; gap: 2px; padding: 8px 14px; border-right: 1px solid #ECE6DB; font-size: 13px; font-weight: 600">{{t.guests}}<select value="{{guests}}" onChange="{{onGuests}}" style="border: none; padding: 0; font-size: 14px; color: #5A5F55; background: transparent; outline: none"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></label>
+<div style="flex: 1 1 140px; padding: 8px 14px"><div style="font-size: 12px; color: #7A7F72">{{nightsLbl}}</div><div style="font-size: 20px; font-weight: 600">{{totalLbl}}</div></div>
+<a href="{{waBook}}" target="_blank" style="display: flex; align-items: center; gap: 12px; background: #5D6B4F; color: #FFFFFF; border-radius: 999px; padding: 16px 26px; font-size: 15px; font-weight: 500">{{t.askWa}}<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 110px 24px 40px; display: flex; flex-direction: column; gap: 90px">
+<div style="display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 1 1 380px; min-width: 0">
+<div style="font-size: 12px; letter-spacing: 3px; color: #8A7550; font-weight: 600">{{t.s1k}}</div>
+<h2 style="font-size: clamp(34px, 3.6vw, 52px); font-weight: 300; line-height: 1.12; letter-spacing: -1px; margin: 14px 0 18px">{{t.s1h}}</h2>
+<p style="font-size: 16px; line-height: 1.85; color: #5A5F55; margin: 0 0 26px; max-width: 460px">{{t.s1p}}</p>
+<a href="#habitaciones" class="hx-link">{{t.s1l}} →</a>
+</div>
+<div style="flex: 1 1 520px; min-width: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px">
+<img src="assets/mural.jpg" alt="Mural del hostal" style="grid-column: span 3; width: 100%; height: 400px; object-fit: cover; border-radius: 26px; display: block">
+<img src="assets/shower.jpg" alt="Baño con mosaico" style="grid-column: span 2; width: 100%; height: 400px; object-fit: cover; border-radius: 26px; display: block">
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap-reverse; gap: 56px; align-items: center">
+<div style="flex: 1 1 520px; min-width: 0; position: relative">
+<img src="assets/v_rooftop.jpg" alt="Alberca del rooftop" style="width: 100%; height: 420px; object-fit: cover; border-radius: 26px; display: block">
+<div class="hx-glass-l" style="position: absolute; left: 20px; bottom: 20px; border-radius: 18px; padding: 14px 18px"><div style="font-size: 11px; letter-spacing: 2px; font-weight: 600; color: #5D6B4F">ROOFTOP</div><div style="font-size: 16px; font-weight: 500">{{t.s2tag}}</div></div>
+</div>
+<div style="flex: 1 1 380px; min-width: 0">
+<div style="font-size: 12px; letter-spacing: 3px; color: #8A7550; font-weight: 600">{{t.s2k}}</div>
+<h2 style="font-size: clamp(34px, 3.6vw, 52px); font-weight: 300; line-height: 1.12; letter-spacing: -1px; margin: 14px 0 18px">{{t.s2h}}</h2>
+<p style="font-size: 16px; line-height: 1.85; color: #5A5F55; margin: 0 0 26px; max-width: 460px">{{t.s2p}}</p>
+<a href="#experiencias" class="hx-link">{{t.s2l}} →</a>
+</div>
+</div>
+</section>
+
+<section id="habitaciones" style="max-width: 1240px; margin: 0 auto; padding: 70px 24px 30px">
+<div style="text-align: center; margin-bottom: 40px"><div style="font-size: 12px; letter-spacing: 3px; color: #8A7550; font-weight: 600">{{t.rk}}</div><h2 style="font-size: clamp(36px, 4vw, 56px); font-weight: 300; letter-spacing: -1px; margin: 12px 0 10px">{{t.rh}}</h2><p style="font-size: 16px; color: #5A5F55; margin: 0">{{t.rp}}</p></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 22px">
+<template data-scfor list="{{rooms}}" as="r" hint-placeholder-count="4">
+<button type="button" class="hx-room" onClick="{{r.open}}" style="{{r.cardStyle}}">
+<div style="height: 300px; border-radius: 22px; overflow: hidden; position: relative"><img src="{{r.img}}" alt="{{r.name}}" style="width: 100%; height: 100%; object-fit: cover; display: block"><span class="hx-glass-l" style="position: absolute; top: 14px; left: 14px; border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 600; color: #23271F">{{r.tag}}</span></div>
+<div style="padding: 18px 6px 6px; text-align: left">
+<div style="font-size: 22px; font-weight: 500; color: #23271F">{{r.name}}</div>
+<div style="font-size: 14px; color: #5A5F55; margin: 6px 0 14px; line-height: 1.6">{{r.line}}</div>
+<div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #E3DBCC; padding-top: 14px"><span style="font-size: 13px; color: #5A5F55">{{t.from}} <b style="font-size: 18px; color: #23271F; font-weight: 600">{{r.priceLbl}}</b> {{r.per}}</span><span class="hx-link" style="color: #5D6B4F">{{t.view}}</span></div>
+</div>
+</button>
+</template>
+</div>
+</section>
+
+<section id="detalle" style="max-width: 1240px; margin: 0 auto; padding: 50px 24px 60px">
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<div style="flex: 0 1 190px; display: flex; flex-direction: column; gap: 12px">
+<template data-scfor list="{{thumbs}}" as="th" hint-placeholder-count="4">
+<button type="button" onClick="{{th.pick}}" aria-label="{{th.label}}" style="{{th.style}}">
+<img src="{{th.src}}" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block">
+<template data-scif value="{{th.isVideo}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(20,22,18,.35)"><span style="width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,.9); display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="#23271F"><path d="M8 5v14l11-7z"/></svg></span></span></template>
+</button>
+</template>
+</div>
+<div style="flex: 1 1 560px; min-width: 0; height: 548px; border-radius: 28px; overflow: hidden; position: relative; background: #23271F">
+<template data-scif value="{{mainIsVideo}}" hint-placeholder-val="{{ true }}">
+<video src="assets/tour.mp4" autoplay muted loop playsinline controls style="width: 100%; height: 100%; object-fit: contain; display: block; background: #23271F"></video>
+</template>
+<template data-scif value="{{mainIsImg}}" hint-placeholder-val="{{ false }}">
+<img src="{{mainSrc}}" alt="{{sel.name}}" style="width: 100%; height: 100%; object-fit: cover; display: block">
+</template>
+<div class="hx-glass-l" style="position: absolute; top: 18px; left: 18px; border-radius: 999px; padding: 8px 14px; font-size: 12px; font-weight: 600; letter-spacing: 1.5px">{{t.tour}}</div>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 22px; margin-top: 22px; align-items: flex-start">
+<div style="flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+<div style="background: #FFFFFF; border-radius: 24px; padding: 26px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: center"><div style="display: flex; gap: 12px; align-items: center"><h2 style="margin: 0; font-size: 32px; font-weight: 400; letter-spacing: -0.5px">{{sel.name}}</h2><span style="background: #5D6B4F; color: #FFFFFF; border-radius: 999px; padding: 5px 12px; font-size: 12px; font-weight: 500">{{sel.tag}}</span></div><div style="font-size: 14px; color: #5A5F55"><b style="font-size: 26px; color: #23271F; font-weight: 600">{{sel.priceLbl}}</b> {{sel.per}}</div></div>
+<div style="font-size: 14px; color: #5A5F55; margin-top: 8px">10a. Avenida Norte 42, Centro, Cozumel</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; padding-top: 18px; border-top: 1px solid #EFE9DF">
+<template data-scfor list="{{sel.chips}}" as="c" hint-placeholder-count="4"><span style="background: #F5F1EA; border-radius: 999px; padding: 9px 14px; font-size: 13px; font-weight: 500">{{c}}</span></template>
+</div>
+</div>
+<div>
+<h3 style="font-size: 24px; font-weight: 400; margin: 0 0 14px">{{t.amen}}</h3>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px">
+<template data-scfor list="{{sel.feats}}" as="f" hint-placeholder-count="6"><div style="display: flex; gap: 10px; align-items: center; background: #FFFFFF; border-radius: 14px; padding: 12px 14px; font-size: 14px"><span style="width: 30px; height: 30px; border-radius: 50%; border: 1px solid #D8CFBF; display: flex; align-items: center; justify-content: center; flex: none"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5D6B4F" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg></span>{{f}}</div></template>
+</div>
+</div>
+<div>
+<h3 style="font-size: 24px; font-weight: 400; margin: 0 0 14px">{{t.rules}}</h3>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px">
+<template data-scfor list="{{info}}" as="x" hint-placeholder-count="4"><div style="border-top: 1px solid #D8CFBF; padding-top: 12px"><div style="font-size: 15px; font-weight: 600; margin-bottom: 4px">{{x.h}}</div><div style="font-size: 14px; color: #5A5F55; line-height: 1.65">{{x.p}}</div></div></template>
+</div>
+</div>
+</div>
+<aside style="flex: 1 1 320px; min-width: 0; background: #FFFFFF; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<h3 style="margin: 0; font-size: 22px; font-weight: 500">{{t.bookRoom}}</h3>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500">{{t.name}}<input type="text" value="{{gname}}" onChange="{{onName}}" placeholder="Ana García" style="height: 46px; border: 1px solid #E3DBCC; border-radius: 12px; padding: 0 14px; font-size: 14px; background: #FBF9F5"></label>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500">{{t.cin}}<input type="date" value="{{checkIn}}" onChange="{{onIn}}" style="height: 46px; border: 1px solid #E3DBCC; border-radius: 12px; padding: 0 10px; font-size: 13px; background: #FBF9F5"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500">{{t.cout}}<input type="date" value="{{checkOut}}" onChange="{{onOut}}" style="height: 46px; border: 1px solid #E3DBCC; border-radius: 12px; padding: 0 10px; font-size: 13px; background: #FBF9F5"></label>
+</div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500">{{t.guests}}<select value="{{guests}}" onChange="{{onGuests}}" style="height: 46px; border: 1px solid #E3DBCC; border-radius: 12px; padding: 0 12px; font-size: 14px; background: #FBF9F5"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></label>
+<div style="background: #F5F1EA; border-radius: 14px; padding: 14px; display: flex; justify-content: space-between; align-items: center"><span style="font-size: 13px; color: #5A5F55">{{nightsLbl}}</span><span style="font-size: 20px; font-weight: 600">{{totalLbl}}</span></div>
+<a href="{{waBook}}" target="_blank" style="height: 52px; border-radius: 999px; background: #5D6B4F; color: #FFFFFF; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 15px; font-weight: 500"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>{{t.askWa}}</a>
+<div style="font-size: 12px; color: #7A7F72; line-height: 1.6">{{t.bookNote}}</div>
+</aside>
+</div>
+</section>
+
+<section id="experiencias" style="padding: 40px 16px">
+<div style="max-width: 1360px; margin: 0 auto; display: flex; flex-wrap: wrap; border-radius: 32px; overflow: hidden">
+<div style="flex: 1 1 400px; background: #5D6B4F; color: #F5F1EA; padding: 64px 56px; display: flex; flex-direction: column; justify-content: center">
+<div style="font-size: 12px; letter-spacing: 3px; color: #D9C49A; font-weight: 600">{{t.ok}}</div>
+<h2 style="font-size: clamp(36px, 3.8vw, 54px); font-weight: 300; line-height: 1.1; letter-spacing: -1px; margin: 14px 0 18px">{{t.oh}}</h2>
+<p style="font-size: 16px; line-height: 1.85; color: #E4E1D3; margin: 0 0 26px; max-width: 420px">{{t.op}}</p>
+<a href="#reservar" class="hx-link" style="color: #F5F1EA; align-self: flex-start">{{t.ol}} →</a>
+</div>
+<div style="flex: 1.4 1 460px; min-height: 480px; position: relative"><img src="assets/v_sunset.jpg" alt="Atardecer en el rooftop" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%"></div>
+</div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 40px 24px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px">
+<template data-scfor list="{{exp}}" as="e" hint-placeholder-count="3"><div style="border: 1px solid #DED5C5; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 12px"><span style="width: 52px; height: 52px; border-radius: 50%; border: 1px solid #CFC5B3; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8A7550" stroke-width="1.4"><path d="{{e.icon}}"/></svg></span><div style="font-size: 22px; font-weight: 400">{{e.h}}</div><div style="font-size: 14px; color: #5A5F55; line-height: 1.7">{{e.p}}</div></div></template>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 18px">
+<div style="position: relative; height: 260px; border-radius: 24px; overflow: hidden"><img src="assets/v_pool2.jpg" alt="Alberca" style="width: 100%; height: 100%; object-fit: cover; display: block"><div style="position: absolute; inset: auto 0 0 0; padding: 18px; background: linear-gradient(transparent, rgba(20,22,18,.75)); color: #FFFFFF; font-size: 18px">{{t.g1}}</div></div>
+<div style="position: relative; height: 260px; border-radius: 24px; overflow: hidden"><img src="assets/v_kitchen.jpg" alt="Cocina" style="width: 100%; height: 100%; object-fit: cover; display: block"><div style="position: absolute; inset: auto 0 0 0; padding: 18px; background: linear-gradient(transparent, rgba(20,22,18,.75)); color: #FFFFFF; font-size: 18px">{{t.g2}}</div></div>
+<div style="position: relative; height: 260px; border-radius: 24px; overflow: hidden"><img src="assets/lobby.jpg" alt="Lobby" style="width: 100%; height: 100%; object-fit: cover; display: block"><div style="position: absolute; inset: auto 0 0 0; padding: 18px; background: linear-gradient(transparent, rgba(20,22,18,.75)); color: #FFFFFF; font-size: 18px">{{t.g3}}</div></div>
+</div>
+</section>
+
+<section id="ubicacion" style="max-width: 1240px; margin: 0 auto; padding: 50px 24px 90px">
+<div style="display: flex; flex-wrap: wrap; gap: 22px; align-items: stretch">
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; justify-content: center">
+<div style="font-size: 12px; letter-spacing: 3px; color: #8A7550; font-weight: 600">{{t.lk}}</div>
+<h2 style="font-size: clamp(34px, 3.6vw, 50px); font-weight: 300; line-height: 1.12; letter-spacing: -1px; margin: 14px 0 16px">{{t.lh}}</h2>
+<p style="font-size: 16px; line-height: 1.8; color: #5A5F55; margin: 0 0 8px">10a. Avenida Norte 42, Centro, 77600 Cozumel, Q. Roo</p>
+<p style="font-size: 15px; line-height: 1.8; color: #5A5F55; margin: 0 0 24px">{{t.lp}}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="https://maps.app.goo.gl/fU5Mk538dGUqjNhr9" target="_blank" style="background: #23271F; color: #FFFFFF; border-radius: 999px; padding: 14px 22px; font-size: 14px; font-weight: 500">{{t.dir}}</a>
+<a href="{{waPlain}}" target="_blank" style="border: 1px solid #CFC5B3; border-radius: 999px; padding: 14px 22px; font-size: 14px; font-weight: 500">WhatsApp · +52 987 878 5356</a>
+</div>
+</div>
+<div style="flex: 1.2 1 480px; min-width: 0; max-width: 640px; margin-left: auto">
+<img src="assets/map_hostelito.jpg" alt="Mapa: Hostelito Cozumel en la 10a. Avenida Norte, a 2 cuadras del muelle" style="width: 100%; display: block; border-radius: 34px; box-shadow: 0 30px 70px rgba(35,39,31,.14)">
+</div>
+</div>
+</section>
+
+<footer style="background: #23271F; color: #B9B6AC">
+<div style="max-width: 1240px; margin: 0 auto; padding: 48px 24px 36px; display: flex; flex-wrap: wrap; gap: 28px; justify-content: space-between; align-items: flex-end">
+<div><img src="assets/logo_light.png" alt="Hostelito Hotel Cozumel" style="height: 54px"><div style="font-size: 14px; margin-top: 14px; max-width: 320px; line-height: 1.7">{{t.foot}}</div></div>
+<div style="display: flex; gap: 26px; font-size: 14px; flex-wrap: wrap"><a href="#habitaciones" style="color: #E3DBCC">{{t.nRooms}}</a><a href="#experiencias" style="color: #E3DBCC">{{t.nExp}}</a><a href="#ubicacion" style="color: #E3DBCC">{{t.nLoc}}</a><a href="{{waPlain}}" target="_blank" style="color: #E3DBCC">WhatsApp</a></div>
+<div style="font-size: 12px; color: #8C8A80">{{t.demo}}</div>
+</div>
+</footer>
+
+<a href="{{waPlain}}" target="_blank" aria-label="WhatsApp" style="position: fixed; right: 26px; bottom: 26px; z-index: 30; width: 58px; height: 58px; border-radius: 50%; background: #25D366; display: flex; align-items: center; justify-content: center; box-shadow: 0 14px 30px rgba(0,0,0,.22)">
+<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.4z"/></svg>
+</a>
+</div>
+</template>
+<script>var BLOB = {'f90384ca2ce7a34003531f2191fcf5c9':'assets/logo.png','c86e9923569e494e9149d8e2b5df3310':'assets/logo_light.png','97eb602b7cc3eb1532f19d2bbcc7fc2f':'assets/room_sencilla.jpg','8672be27369ef1097ce20b3390267d9c':'assets/room_doble.jpg','88310d9fb6d46df6dcc3b399a1529477':'assets/room_suite.jpg','b596214c219ed86f0075679e5d4d4be5':'assets/suite_living.jpg','f5339215835eaffc00ffcbc20d0d31d9':'assets/suite_kitchen.jpg','6198babc0cc1b1a6132fc072092178ed':'assets/dorm1.jpg','28ec61cd9dc456bf72a0c96f936a1f25':'assets/dorm2.jpg','f7d545b57091bc788324b68dad63691f':'assets/lobby.jpg','d4316b278936b35d54a2a28edbe1b056':'assets/pool_garden.jpg','55ef4c808fcce2954576afffcac00e93':'assets/pool_garden2.jpg','4c325f1d9081fe6040f27e34958307ae':'assets/rooftop_sunset.jpg','82d4815ed6a1defddcb7f79d7ca7650f':'assets/rooftop_night.jpg','970ae994b18111b2cc9ccf3a92fd3a0a':'assets/kitchen.jpg','4288351dd9fe5f8087343855bd0dc1f3':'assets/palapa.jpg','d995cb17ed170d64471dbf3d47cfd1e2':'assets/starfish_art.jpg','8b946187928a6419641124e0affd5d10':'assets/mural.jpg','417eb4f934c4329117265a140be6cfc2':'assets/room_twin.jpg','8a819f4a4ef854ce6e93263019a34270':'assets/rooftop_day.jpg','ca6a47c9e082b1ec313af46529cb82d2':'assets/v_pool.jpg','8ded08430e7f586674d8752dd3c70957':'assets/v_rooftop.jpg','21a62fd1ab19e269f821a103f8a3f013':'assets/v_sunset.jpg','d1a611bb9605f70a96c2887b97e213e1':'assets/v_kitchen.jpg','37d8fc1bae766100104bf9b060a193f0':'assets/v_bed.jpg','1583dc87eff412809ff5c54691b4ffbe':'assets/v_pool2.jpg','e0c3734b18d851979101e45b627fa6a6':'assets/v_table.jpg','55a9b94123fd46ea42c5981d6f926b7a':'assets/bath.jpg','ae850bd888a108d6c8e236f979e40ade':'assets/shower.jpg','12f37e8d5edf4e56d8c3ba48ef84a816':'assets/towels.jpg','a51f59fd56786befc04a79b565bc7eb8':'assets/room_doble2.jpg','a6581293cb586978d6777723c52104bf':'assets/room_garden.jpg','c26bfda1da955ec281675dba11723a47':'assets/room_twin2.jpg','e13de61a4f511e760d803ab8b5d25aaa':'assets/room_wide.jpg','dbb4892ace937d0bc1d16778ad6a2e45':'assets/tour.mp4','511c514dcb037bb5476e9f6f79d0fd3a':'assets/map_hostelito.jpg'};</script>
+<script type="text/plain" id="logic">
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { lang: 'es', feat: 2, room: 'doble', media: 0, checkIn: '2026-12-18', checkOut: '2026-12-21', guests: '2', gname: '' }; }
+    renderVals() {
+    const es = this.state.lang === 'es';
+    const T = es ? {
+      nHome:'Inicio', nRooms:'Habitaciones', nExp:'Experiencias', nLoc:'Ubicación', book:'Reservar',
+      kicker:'HOTEL · HOSTAL · COZUMEL', h1a:'Tu casa a dos cuadras del', h1b:'mar', heroSub:'Habitaciones privadas, suites y dormitorio en el centro de Cozumel. Dos albercas, rooftop con vista al mar y el ambiente del primer hostal de la isla.',
+      seeRooms:'Ver habitaciones', watch:'Ver video', side1:'DESDE 2005', side2:'2 ALBERCAS', side3:'ROOFTOP', side4:'A 250 M DEL MUELLE',
+      featured:'HABITACIÓN DESTACADA', st1:'Abiertos desde', st2:'Albercas', st3:'Del muelle', waCard:'¿Planeando tu viaje? Escríbenos por WhatsApp',
+      cin:'Llegada', cout:'Salida', roomL:'Habitación', guests:'Personas', askWa:'Reservar por WhatsApp',
+      s1k:'NUESTRA HISTORIA', s1h:'El primer hostal de Cozumel, desde 2005', s1p:'Viajeros de todo el mundo han hecho de Hostelito su casa en la isla. Arte local, rincones con plantas y un equipo que te recibe como amigo, a pasos del muelle, restaurantes y la playa.', s1l:'CONOCE LAS HABITACIONES',
+      s2k:'ROOFTOP Y ALBERCAS', s2h:'Un rooftop para cada atardecer', s2p:'Sube al rooftop con alberca y vista al mar, o relájate en la alberca familiar entre palmeras. Las cocinas compartidas están listas para cocinar con amigos.', s2l:'VER EXPERIENCIAS', s2tag:'Alberca con vista al mar',
+      rk:'HABITACIONES', rh:'Elige tu espacio', rp:'Precios por noche en pesos mexicanos. Todas con aire acondicionado y wifi.', from:'Desde', view:'VER →',
+      tour:'VIDEO TOUR · FOTOS REALES', amen:'Lo que incluye', rules:'Antes de llegar', bookRoom:'Reserva esta habitación', name:'Tu nombre',
+      bookNote:'Te respondemos por WhatsApp para confirmar disponibilidad. Persona extra +$150 MXN en sencilla, doble o suite. Tarifas especiales por semana y por mes.',
+      ok:'AL ATARDECER', oh:'Donde el día termina en el rooftop', op:'El sol se pone sobre el Caribe y el rooftop se llena de viajeros. Una alberca, la brisa del mar y la mejor vista del centro de Cozumel.', ol:'RESERVA TU ESTANCIA',
+      g1:'Alberca familiar', g2:'Cocinas compartidas', g3:'Áreas comunes',
+      lk:'UBICACIÓN', lh:'En el corazón de Cozumel', lp:'A dos cuadras del mar y de la entrada principal de la isla, el muelle. Restaurantes, tiendas y el malecón a pasos.', dir:'Cómo llegar', pier:'Muelle principal · 2 cuadras', mPier:'Muelle principal', mPlaza:'Plaza principal', mChurch:'Iglesia San Miguel', mFood:'Restaurantes', mPhoto:'nuestro rooftop', mNote1:'A 2 cuadras del mar', mNote2:'Tu casa en Cozumel', mWalk:'Muelle a 5 min caminando',
+      foot:'Hotel y hostal en el centro de Cozumel, México. Desde 2005.', demo:'Demo de diseño · fotos reales del hotel'
+    } : {
+      nHome:'Home', nRooms:'Rooms', nExp:'Experiences', nLoc:'Location', book:'Book now',
+      kicker:'HOTEL · HOSTEL · COZUMEL', h1a:'Your home two blocks from the', h1b:'sea', heroSub:'Private rooms, suites and a shared dorm in downtown Cozumel. Two pools, a sea-view rooftop and the spirit of the island’s first hostel.',
+      seeRooms:'See rooms', watch:'Watch video', side1:'SINCE 2005', side2:'2 POOLS', side3:'ROOFTOP', side4:'250 M FROM THE PIER',
+      featured:'FEATURED ROOM', st1:'Open since', st2:'Pools', st3:'From the pier', waCard:'Planning your trip? Message us on WhatsApp',
+      cin:'Check-in', cout:'Check-out', roomL:'Room', guests:'Guests', askWa:'Book on WhatsApp',
+      s1k:'OUR STORY', s1h:'The first hostel in Cozumel, since 2005', s1p:'Travelers from all over the world have made Hostelito their home on the island. Local art, leafy corners and a team that welcomes you like a friend, steps from the pier, restaurants and the beach.', s1l:'DISCOVER THE ROOMS',
+      s2k:'ROOFTOP AND POOLS', s2h:'A rooftop for every sunset', s2p:'Head up to the rooftop pool with sea views, or relax in the family pool among the palms. The shared kitchens are ready for cooking with friends.', s2l:'SEE EXPERIENCES', s2tag:'Sea-view pool',
+      rk:'ROOMS', rh:'Choose your space', rp:'Nightly prices in Mexican pesos. All with air conditioning and wifi.', from:'From', view:'VIEW →',
+      tour:'VIDEO TOUR · REAL PHOTOS', amen:'What’s included', rules:'Before you arrive', bookRoom:'Book this room', name:'Your name',
+      bookNote:'We reply on WhatsApp to confirm availability. Extra person +$150 MXN in single, double or suite. Special weekly and monthly rates.',
+      ok:'AT SUNSET', oh:'Where the day ends on the rooftop', op:'The sun sets over the Caribbean and the rooftop fills with travelers. A pool, the sea breeze and the best view in downtown Cozumel.', ol:'BOOK YOUR STAY',
+      g1:'Family pool', g2:'Shared kitchens', g3:'Common areas',
+      lk:'LOCATION', lh:'In the heart of Cozumel', lp:'Two blocks from the sea and the island’s main entrance, the pier. Restaurants, shops and the waterfront steps away.', dir:'Get directions', pier:'Main pier · 2 blocks', mPier:'Main pier', mPlaza:'Main square', mChurch:'San Miguel church', mFood:'Restaurants', mPhoto:'our rooftop', mNote1:'2 blocks from the sea', mNote2:'Your home in Cozumel', mWalk:'Pier 5 min on foot',
+      foot:'Hotel and hostel in downtown Cozumel, Mexico. Since 2005.', demo:'Design demo · real hotel photos'
+    };
+    const B = (id) => BLOB[id];
+    const per = es ? 'MXN / noche' : 'MXN / night';
+    const R = [
+      { id:'sencilla', name: es?'Sencilla':'Single', price:850, img:B('97eb602b7cc3eb1532f19d2bbcc7fc2f'), tag: es?'1–2 personas':'1–2 guests', per,
+        line: es?'Cama matrimonial, baño privado y todo lo necesario para descansar.':'A double bed, private bathroom and all you need to rest.',
+        chips: es?['1 cama matrimonial','Baño privado','1–2 personas','A/C']:['1 double bed','Private bathroom','1–2 guests','A/C'],
+        feats: es?['Aire acondicionado','Wifi','Baño privado','Toallas','Acceso a albercas','Rooftop']:['Air conditioning','Wifi','Private bathroom','Towels','Pool access','Rooftop'],
+        gal:[B('97eb602b7cc3eb1532f19d2bbcc7fc2f'),B('55a9b94123fd46ea42c5981d6f926b7a'),B('12f37e8d5edf4e56d8c3ba48ef84a816')] },
+      { id:'doble', name: es?'Doble':'Double', price:950, img:B('8672be27369ef1097ce20b3390267d9c'), tag: es?'La más pedida':'Most booked', per,
+        line: es?'Dos camas matrimoniales, ideal para amigos o familia.':'Two double beds, ideal for friends or family.',
+        chips: es?['2 camas matrimoniales','Baño privado','Hasta 4 personas','A/C']:['2 double beds','Private bathroom','Up to 4 guests','A/C'],
+        feats: es?['Aire acondicionado','Wifi','Baño privado','Toallas','Acceso a albercas','Rooftop']:['Air conditioning','Wifi','Private bathroom','Towels','Pool access','Rooftop'],
+        gal:[B('8672be27369ef1097ce20b3390267d9c'),B('a51f59fd56786befc04a79b565bc7eb8'),B('417eb4f934c4329117265a140be6cfc2')] },
+      { id:'suite', name:'Suite', price:1250, img:B('88310d9fb6d46df6dcc3b399a1529477'), tag: es?'Con cocina':'With kitchen', per,
+        line: es?'Cocina, refrigerador, salita y TV para estancias largas.':'Kitchen, fridge, living area and TV for longer stays.',
+        chips: es?['2 camas matrimoniales','Cocina','Salita y TV','A/C']:['2 double beds','Kitchen','Living area and TV','A/C'],
+        feats: es?['Cocina equipada','Refrigerador','TV','Salita de estar','Baño privado','Wifi']:['Equipped kitchen','Fridge','TV','Living area','Private bathroom','Wifi'],
+        gal:[B('88310d9fb6d46df6dcc3b399a1529477'),B('e13de61a4f511e760d803ab8b5d25aaa'),B('a6581293cb586978d6777723c52104bf')] },
+      { id:'dorm', name: es?'Dormitorio':'Shared dorm', price:350, img:B('6198babc0cc1b1a6132fc072092178ed'), tag: es?'Por persona':'Per person', per: es?'MXN / persona':'MXN / person',
+        line: es?'Cama individual, locker y el mejor ambiente para conocer viajeros.':'A single bed, a locker and the best vibe to meet travelers.',
+        chips: es?['Cama individual','Locker personal','Baño compartido','A/C']:['Single bed','Personal locker','Shared bathroom','A/C'],
+        feats: es?['Aire acondicionado','Wifi','Sábanas incluidas','Locker (trae candado)','Toalla en renta $50','Áreas comunes']:['Air conditioning','Wifi','Bedding included','Locker (bring a padlock)','Towel rental $50','Common areas'],
+        gal:[B('6198babc0cc1b1a6132fc072092178ed'),B('28ec61cd9dc456bf72a0c96f936a1f25'),B('ae850bd888a108d6c8e236f979e40ade')] }
+    ];
+    const selId = this.state.room;
+    const rooms = R.map((r) => ({ ...r, priceLbl: '$' + r.price.toLocaleString('en-US'),
+      cardStyle: 'all:unset;cursor:pointer;display:block;background:#FFFFFF;border-radius:28px;padding:10px;box-sizing:border-box;transition:box-shadow .3s;' + (r.id === selId ? 'box-shadow:0 0 0 2px #5D6B4F' : 'box-shadow:0 0 0 1px #EAE3D6'),
+      open: () => { this.setState({ room: r.id, media: 0 }); const el = document.getElementById('detalle'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }));
+    const sel = rooms.find((x) => x.id === selId) || rooms[1];
+    const media = [{ video: true, src: B('8ded08430e7f586674d8752dd3c70957') }].concat(sel.gal.map((g) => ({ video: false, src: g })));
+    const mi = Math.min(this.state.media, media.length - 1);
+    const thumbs = media.map((m, i) => ({ src: m.src, isVideo: m.video, label: m.video ? 'Video' : (sel.name + ' ' + i),
+      style: 'all:unset;cursor:pointer;position:relative;display:block;height:128px;border-radius:18px;overflow:hidden;box-sizing:border-box;' + (i === mi ? 'outline:2px solid #5D6B4F;outline-offset:2px' : 'opacity:.85'),
+      pick: () => this.setState({ media: i }) }));
+    const fi = this.state.feat;
+    const feat = rooms[fi];
+    const g = parseInt(this.state.guests, 10) || 1;
+    let n = Math.round((new Date(this.state.checkOut) - new Date(this.state.checkIn)) / 86400000); if (!(n > 0)) n = 1;
+    const perNight = sel.id === 'dorm' ? sel.price * g : sel.price + Math.max(0, g - 2) * 150;
+    const total = perNight * n;
+    const phone = '5219878785356';
+    const who = this.state.gname ? (es ? ' Soy ' + this.state.gname + '.' : ' I am ' + this.state.gname + '.') : '';
+    const msg = es ? ('Hola Hostelito!' + who + ' Quiero reservar: ' + sel.name + ', ' + g + ' persona(s), del ' + this.state.checkIn + ' al ' + this.state.checkOut + ' (' + n + ' noches). Total aprox. $' + total.toLocaleString('en-US') + ' MXN. ¿Hay disponibilidad?') : ('Hi Hostelito!' + who + ' I would like to book: ' + sel.name + ', ' + g + ' guest(s), from ' + this.state.checkIn + ' to ' + this.state.checkOut + ' (' + n + ' nights). Approx. total $' + total.toLocaleString('en-US') + ' MXN. Is it available?');
+    const pill = (on) => 'border:none;cursor:pointer;border-radius:999px;padding:8px 12px;font-weight:500;font-size:13px;font-family:inherit;' + (on ? 'background:#F5F1EA;color:#23271F' : 'background:transparent;color:#FFFFFF');
+    return {
+      t: T, rooms, sel, thumbs, mainIsVideo: media[mi].video, mainIsImg: !media[mi].video, mainSrc: media[mi].src,
+      feat, featIdx: '0' + (fi + 1) + ' / 04', featBar: 'position:absolute;left:0;top:0;height:2px;border-radius:2px;background:#23271F;transition:width .5s;width:' + ((fi + 1) * 25) + '%',
+      featPrev: () => this.setState({ feat: (fi + 3) % 4 }), featNext: () => this.setState({ feat: (fi + 1) % 4 }),
+      checkIn: this.state.checkIn, checkOut: this.state.checkOut, room: selId, guests: this.state.guests, gname: this.state.gname,
+      onIn: (e) => this.setState({ checkIn: e.target.value }), onOut: (e) => this.setState({ checkOut: e.target.value }),
+      onRoom: (e) => this.setState({ room: e.target.value, media: 0 }), onGuests: (e) => this.setState({ guests: e.target.value }), onName: (e) => this.setState({ gname: e.target.value }),
+      nightsLbl: n + (es ? (n === 1 ? ' noche · total aprox.' : ' noches · total aprox.') : (n === 1 ? ' night · approx. total' : ' nights · approx. total')),
+      totalLbl: '$' + total.toLocaleString('en-US') + ' MXN',
+      waBook: 'https://wa.me/' + phone + '?text=' + encodeURIComponent(msg),
+      waPlain: 'https://wa.me/' + phone + '?text=' + encodeURIComponent(es ? 'Hola Hostelito! Quisiera información.' : 'Hi Hostelito! I would like some information.'),
+      setEs: () => this.setState({ lang: 'es' }), setEn: () => this.setState({ lang: 'en' }), esStyle: pill(es), enStyle: pill(!es),
+      exp: es ? [
+        { h:'Dos albercas', p:'Alberca familiar entre palmeras y alberca en el rooftop con vista al mar.', icon:'M2 18c2 0 2-1.5 4-1.5S8 18 10 18s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M8 15V5a2 2 0 0 1 4 0M16 15V5a2 2 0 0 0-4 0M8 9h8' },
+        { h:'Cocinas compartidas', p:'Totalmente equipadas para preparar tu comida y convivir con otros viajeros.', icon:'M4 3v8a3 3 0 0 0 3 3v7M7 3v5M10 3v8M17 21V3c-2 1.5-3 4-3 7s1 3 3 3' },
+        { h:'Estancias largas', p:'Tarifas especiales por semana y por mes. Pregúntanos por WhatsApp.', icon:'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4' }
+      ] : [
+        { h:'Two pools', p:'A family pool among the palms and a rooftop pool with sea views.', icon:'M2 18c2 0 2-1.5 4-1.5S8 18 10 18s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M8 15V5a2 2 0 0 1 4 0M16 15V5a2 2 0 0 0-4 0M8 9h8' },
+        { h:'Shared kitchens', p:'Fully equipped to cook your meals and hang out with other travelers.', icon:'M4 3v8a3 3 0 0 0 3 3v7M7 3v5M10 3v8M17 21V3c-2 1.5-3 4-3 7s1 3 3 3' },
+        { h:'Long stays', p:'Special weekly and monthly rates. Ask us on WhatsApp.', icon:'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4' }
+      ],
+      info: es ? [
+        { h:'Llegada y salida', p:'Check-in desde las 2:00 pm · check-out hasta las 11:00 am.' },
+        { h:'Persona extra', p:'+$150 MXN por persona en habitación sencilla, doble o suite.' },
+        { h:'Dormitorio', p:'Locker personal (trae tu candado). Sábana, cubrecama y funda incluidas; toalla en renta por $50 MXN.' },
+        { h:'Baños del dormitorio', p:'Baño de hombres y baño de mujeres compartidos, individuales.' }
+      ] : [
+        { h:'Check-in and check-out', p:'Check-in from 2:00 pm · check-out until 11:00 am.' },
+        { h:'Extra person', p:'+$150 MXN per person in single, double or suite.' },
+        { h:'Dorm', p:'Personal locker (bring your padlock). Sheet, blanket and pillowcase included; towel rental $50 MXN.' },
+        { h:'Dorm bathrooms', p:'Shared men’s and women’s bathrooms, individual stalls.' }
+      ]
+    };
+  }
+}
+</script>
+<script>mountDC('tpl','logic','app');</script>
+</body>
+</html>

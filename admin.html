@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hostelito Cozumel — Panel</title>
+<link rel="icon" href="assets/logo.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#EFEAE1}
+a{color:#23271F;text-decoration:none}a:hover{color:#5D6B4F}
+@keyframes hxToast{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes hxIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.hx-in{animation:hxIn .5s ease both}
+.hx-row{transition:background .2s}.hx-row:hover{background:#F7F4EE}
+.hx-today{background-image:url(assets/room_doble.jpg);background-size:cover;background-position:center}
+input,select,button{font-family:inherit}
+</style>
+
+<script src="dc.js"></script>
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+<div style="font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #23271F; background: #EFEAE1; min-height: 100vh; display: flex; flex-wrap: wrap; gap: 16px; padding: 16px; box-sizing: border-box">
+
+<aside style="flex: 1 1 230px; max-width: 250px; background: #FFFFFF; border-radius: 26px; padding: 20px 14px; display: flex; flex-direction: column; gap: 4px; box-sizing: border-box">
+<div style="padding: 4px 8px 20px"><img src="assets/logo.png" alt="Hostelito Hotel Cozumel" style="width: 150px; display: block"></div>
+<div style="font-size: 11px; letter-spacing: 1.5px; color: #9A978C; font-weight: 600; padding: 6px 12px">MENÚ</div>
+<template data-scfor list="{{nav}}" as="n" hint-placeholder-count="4">
+<button type="button" onClick="{{n.go}}" style="{{n.style}}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="{{n.icon}}"/></svg><span style="flex: 1; text-align: left">{{n.label}}</span><template data-scif value="{{n.badge}}" hint-placeholder-val="{{ false }}"><span style="background: #B39B6E; color: #FFFFFF; font-size: 11px; font-weight: 600; border-radius: 999px; padding: 2px 8px">{{n.badgeTxt}}</span></template></button>
+</template>
+<div style="margin-top: auto; display: flex; flex-direction: column; gap: 12px; padding-top: 20px">
+<div style="background: #F5F1EA; border-radius: 18px; padding: 14px">
+<div style="font-size: 13px; font-weight: 600">Tu sitio web</div>
+<div style="font-size: 12px; color: #7A7F72; margin: 4px 0 10px; line-height: 1.5">Los cambios de precio se ven al instante.</div>
+<a href="index.html" style="display: flex; align-items: center; justify-content: center; gap: 8px; background: #23271F; color: #FFFFFF; border-radius: 999px; padding: 10px; font-size: 13px; font-weight: 500">Ver sitio <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+</div>
+<div style="display: flex; align-items: center; gap: 10px; padding: 4px 6px"><span style="width: 38px; height: 38px; border-radius: 50%; background: #5D6B4F; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600">R</span><div><div style="font-size: 13px; font-weight: 600">Recepción</div><div style="font-size: 12px; color: #9A978C">Datos de ejemplo</div></div></div>
+</div>
+</aside>
+
+<main style="flex: 999 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 6px 4px">
+<div style="flex: 1 1 280px"><div style="font-size: 13px; color: #7A7F72">Sábado, 5 de diciembre</div><h1 style="margin: 2px 0 0; font-size: 30px; font-weight: 400; letter-spacing: -0.5px">{{title}}</h1></div>
+<label style="flex: 0 1 260px; display: flex; align-items: center; gap: 8px; background: #FFFFFF; border-radius: 999px; padding: 0 16px; height: 46px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9A978C" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="text" placeholder="Buscar huésped o reserva" aria-label="Buscar" style="border: none; outline: none; flex: 1; font-size: 14px; background: transparent; min-width: 0"></label>
+<button type="button" aria-label="Notificaciones" style="width: 46px; height: 46px; border-radius: 50%; border: none; background: #FFFFFF; position: relative; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#23271F" stroke-width="1.7"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg><span style="position: absolute; top: 11px; right: 12px; width: 8px; height: 8px; border-radius: 50%; background: #C77A4E; border: 2px solid #FFFFFF"></span></button>
+<button type="button" onClick="{{simulate}}" style="height: 46px; border: none; border-radius: 999px; background: #23271F; color: #FFFFFF; font-size: 14px; font-weight: 500; padding: 0 20px; cursor: pointer; display: flex; align-items: center; gap: 8px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Simular reserva</button>
+</header>
+
+<template data-scif value="{{isHome}}" hint-placeholder-val="{{ true }}">
+<div class="hx-in" style="display: flex; flex-wrap: wrap; gap: 16px">
+<div class="hx-today" style="flex: 1.4 1 420px; min-height: 250px; border-radius: 26px; overflow: hidden; position: relative; display: flex">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(24,27,21,.88) 0%, rgba(24,27,21,.55) 55%, rgba(24,27,21,.2) 100%)"></div>
+<div style="position: relative; padding: 26px; color: #FFFFFF; display: flex; flex-direction: column; justify-content: space-between; flex: 1; gap: 18px">
+<div><div style="font-size: 12px; letter-spacing: 2px; color: #D9C49A; font-weight: 600">HOY EN HOSTELITO</div><div style="font-size: 28px; font-weight: 300; margin-top: 8px; line-height: 1.25">5 llegadas, 3 salidas<br>y {{newCount}} reservas por confirmar</div></div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap">
+<div style="background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.25); border-radius: 16px; padding: 10px 14px"><div style="font-size: 12px; color: #D8D4CA">Check-in</div><div style="font-size: 17px; font-weight: 500">desde 2:00 pm</div></div>
+<div style="background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.25); border-radius: 16px; padding: 10px 14px"><div style="font-size: 12px; color: #D8D4CA">Check-out</div><div style="font-size: 17px; font-weight: 500">hasta 11:00 am</div></div>
+<div style="background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.25); border-radius: 16px; padding: 10px 14px"><div style="font-size: 12px; color: #D8D4CA">Camas libres hoy</div><div style="font-size: 17px; font-weight: 500">3 de 8</div></div>
+</div>
+</div>
+</div>
+<div style="flex: 1 1 260px; background: #FFFFFF; border-radius: 26px; padding: 22px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px">
+<div style="font-size: 14px; font-weight: 600; align-self: flex-start">Ocupación hoy</div>
+<div style="position: relative; width: 150px; height: 150px">
+<svg aria-hidden="true" width="150" height="150" viewBox="0 0 150 150"><circle cx="75" cy="75" r="62" fill="none" stroke="#EFE9DD" stroke-width="14"/><circle cx="75" cy="75" r="62" fill="none" stroke="#5D6B4F" stroke-width="14" stroke-linecap="round" stroke-dasharray="{{dash}}" transform="rotate(-90 75 75)"/></svg>
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center"><div style="font-size: 34px; font-weight: 400">{{occ}}</div><div style="font-size: 12px; color: #7A7F72">{{occSub}}</div></div>
+</div>
+<div style="display: flex; gap: 14px; font-size: 12px; color: #5A5F55"><span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 50%; background: #5D6B4F"></span>Ocupadas</span><span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 50%; background: #E3DBCC"></span>Libres</span></div>
+</div>
+</div>
+
+<div class="hx-in" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px">
+<template data-scfor list="{{kpis}}" as="k" hint-placeholder-count="4">
+<div style="background: #FFFFFF; border-radius: 22px; padding: 18px 20px">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 13px; color: #7A7F72">{{k.label}}</span><span style="{{k.deltaStyle}}">{{k.delta}}</span></div>
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; margin-top: 10px"><span style="font-size: 28px; font-weight: 400; letter-spacing: -0.5px">{{k.value}}</span><svg aria-hidden="true" width="90" height="34" viewBox="0 0 90 34"><path d="{{k.spark}}" fill="none" stroke="#5D6B4F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+</div>
+</template>
+</div>
+
+<div class="hx-in" style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+<section style="flex: 2 1 540px; min-width: 0; background: #FFFFFF; border-radius: 26px; padding: 20px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px">
+<h2 style="margin: 0; font-size: 18px; font-weight: 600">Reservas recientes</h2>
+<div style="display: flex; gap: 4px; background: #F5F1EA; border-radius: 999px; padding: 4px">
+<template data-scfor list="{{filters}}" as="f" hint-placeholder-count="4"><button type="button" onClick="{{f.go}}" style="{{f.style}}">{{f.label}}</button></template>
+</div>
+</div>
+<template data-scfor list="{{bookings}}" as="b" hint-placeholder-count="6">
+<div class="hx-row" style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding: 12px 10px; border-radius: 16px">
+<span style="{{b.avatar}}">{{b.initials}}</span>
+<div style="flex: 1 1 150px; min-width: 0"><div style="font-size: 15px; font-weight: 600">{{b.name}}</div><div style="font-size: 12px; color: #7A7F72">{{b.from}} · {{b.guests}}</div></div>
+<span style="flex: 0 0 auto; background: #F5F1EA; border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 500">{{b.room}}</span>
+<div style="flex: 0 1 110px; font-size: 13px; color: #5A5F55">{{b.dates}}</div>
+<div style="flex: 0 1 80px; font-size: 15px; font-weight: 600; text-align: right">{{b.total}}</div>
+<span style="{{b.badge}}">{{b.statusLbl}}</span>
+<div style="flex: 0 0 110px; display: flex; justify-content: flex-end"><template data-scif value="{{b.canAct}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{b.act}}" style="border: 1px solid #23271F; background: #FFFFFF; color: #23271F; font-size: 13px; font-weight: 500; border-radius: 999px; padding: 8px 14px; cursor: pointer">{{b.actLbl}}</button></template></div>
+</div>
+</template>
+</section>
+<section style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="background: #FFFFFF; border-radius: 26px; padding: 20px">
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px"><h2 style="margin: 0; font-size: 18px; font-weight: 600">Llegadas de hoy</h2><span style="font-size: 12px; color: #7A7F72">5 huéspedes</span></div>
+<template data-scfor list="{{arrivals}}" as="a" hint-placeholder-count="4">
+<div style="display: flex; gap: 12px; align-items: center; padding: 8px 0">
+<div style="width: 54px; font-size: 13px; font-weight: 600; color: #5D6B4F">{{a.t}}</div>
+<div style="flex: 1; border-left: 2px solid #E3DBCC; padding-left: 12px"><div style="font-size: 14px; font-weight: 500">{{a.n}}</div><div style="font-size: 12px; color: #7A7F72">{{a.r}}</div></div>
+</div>
+</template>
+</div>
+<div style="background: #FFFFFF; border-radius: 26px; padding: 20px">
+<h2 style="margin: 0 0 14px; font-size: 18px; font-weight: 600">De dónde llegan</h2>
+<div style="display: flex; height: 12px; border-radius: 999px; overflow: hidden; gap: 3px; margin-bottom: 14px"><span style="flex: 46; background: #5D6B4F"></span><span style="flex: 31; background: #B39B6E"></span><span style="flex: 23; background: #D3C6A6"></span></div>
+<div style="display: flex; flex-direction: column; gap: 8px; font-size: 13px">
+<div style="display: flex; justify-content: space-between"><span style="display: flex; align-items: center; gap: 8px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #5D6B4F"></span>WhatsApp y web directo</span><b style="font-weight: 600">46%</b></div>
+<div style="display: flex; justify-content: space-between"><span style="display: flex; align-items: center; gap: 8px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #B39B6E"></span>Booking.com</span><b style="font-weight: 600">31%</b></div>
+<div style="display: flex; justify-content: space-between"><span style="display: flex; align-items: center; gap: 8px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #D3C6A6"></span>Hostelworld</span><b style="font-weight: 600">23%</b></div>
+</div>
+</div>
+</section>
+</div>
+</template>
+
+<template data-scif value="{{isCalendar}}" hint-placeholder-val="{{ false }}">
+<section class="hx-in" style="background: #FFFFFF; border-radius: 26px; padding: 22px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px">
+<div><h2 style="margin: 0; font-size: 20px; font-weight: 500">Diciembre 2026</h2><div style="font-size: 13px; color: #7A7F72; margin-top: 2px">5 – 18 dic · cada barra es una reserva</div></div>
+<div style="display: flex; gap: 14px; font-size: 12px; color: #5A5F55; flex-wrap: wrap"><span style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 4px; background: #5D6B4F"></span>Confirmada</span><span style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 4px; background: #D9C49A"></span>Nueva</span><span style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 4px; background: #C9D3BE"></span>Booking / Hostelworld</span></div>
+</div>
+<div style="overflow-x: auto">
+<div style="min-width: 860px">
+<div style="display: grid; grid-template-columns: 170px repeat(14, minmax(0, 1fr)); margin-bottom: 6px">
+<div></div>
+<template data-scfor list="{{days}}" as="d" hint-placeholder-count="14"><div style="{{d.style}}"><div style="font-size: 11px; color: #9A978C">{{d.w}}</div><div style="font-size: 14px; font-weight: 600">{{d.n}}</div></div></template>
+</div>
+<template data-scfor list="{{cal}}" as="row" hint-placeholder-count="8">
+<div style="display: grid; grid-template-columns: 170px repeat(14, minmax(0, 1fr)); grid-template-rows: 46px; border-top: 1px solid #F0EBE2">
+<div style="grid-column: 1; grid-row: 1; display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 500"><span style="{{row.dot}}"></span>{{row.name}}</div>
+<template data-scfor list="{{row.bars}}" as="bar" hint-placeholder-count="2"><div style="{{bar.style}}">{{bar.label}}</div></template>
+</div>
+</template>
+</div>
+</div>
+</section>
+</template>
+
+<template data-scif value="{{isRooms}}" hint-placeholder-val="{{ false }}">
+<section class="hx-in" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
+<template data-scfor list="{{roomEdit}}" as="r" hint-placeholder-count="4">
+<div style="background: #FFFFFF; border-radius: 26px; padding: 10px">
+<div style="position: relative"><img src="{{r.img}}" alt="{{r.name}}" style="width: 100%; height: 170px; object-fit: cover; border-radius: 18px; display: block"><span style="position: absolute; top: 10px; left: 10px; background: rgba(255,255,255,.92); border-radius: 999px; padding: 5px 11px; font-size: 12px; font-weight: 500">{{r.units}}</span></div>
+<div style="padding: 14px 10px 8px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: center"><h3 style="margin: 0; font-size: 19px; font-weight: 500">{{r.name}}</h3><button type="button" onClick="{{r.toggle}}" aria-label="Disponible en la web" style="{{r.switchStyle}}"><span style="{{r.knobStyle}}"></span></button></div>
+<div style="font-size: 12px; color: #7A7F72; margin-top: -6px">{{r.availLbl}}</div>
+<div style="display: flex; align-items: center; justify-content: space-between; background: #F5F1EA; border-radius: 999px; padding: 6px"><button type="button" aria-label="Bajar precio" onClick="{{r.minus}}" style="width: 38px; height: 38px; border-radius: 50%; border: none; background: #FFFFFF; cursor: pointer; font-size: 18px">−</button><div style="text-align: center"><div style="font-size: 22px; font-weight: 500">{{r.priceLbl}}</div><div style="font-size: 11px; color: #7A7F72">{{r.unit}}</div></div><button type="button" aria-label="Subir precio" onClick="{{r.plus}}" style="width: 38px; height: 38px; border-radius: 50%; border: none; background: #23271F; color: #FFFFFF; cursor: pointer; font-size: 18px">+</button></div>
+<div style="font-size: 12px; color: #7A7F72; line-height: 1.5">{{r.note}}</div>
+</div>
+</div>
+</template>
+</section>
+</template>
+
+<template data-scif value="{{isSettings}}" hint-placeholder-val="{{ false }}">
+<section class="hx-in" style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+<div style="flex: 1 1 380px; background: #FFFFFF; border-radius: 26px; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: 18px; font-weight: 600">Datos del hotel</h2>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #5A5F55">WhatsApp de reservas<input type="text" value="+52 987 878 5356" style="height: 48px; border: 1px solid #E3DBCC; border-radius: 14px; padding: 0 14px; font-size: 15px; color: #23271F; background: #FBF9F5"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #5A5F55">Dirección<input type="text" value="10a. Avenida Norte 42, Centro, Cozumel" style="height: 48px; border: 1px solid #E3DBCC; border-radius: 14px; padding: 0 14px; font-size: 15px; color: #23271F; background: #FBF9F5"></label>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #5A5F55">Persona extra (MXN)<input type="number" value="150" style="height: 48px; border: 1px solid #E3DBCC; border-radius: 14px; padding: 0 14px; font-size: 15px; color: #23271F; background: #FBF9F5"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #5A5F55">Renta de toalla (MXN)<input type="number" value="50" style="height: 48px; border: 1px solid #E3DBCC; border-radius: 14px; padding: 0 14px; font-size: 15px; color: #23271F; background: #FBF9F5"></label>
+</div>
+</div>
+<div style="flex: 1 1 320px; background: #FFFFFF; border-radius: 26px; padding: 24px; display: flex; flex-direction: column; gap: 6px">
+<h2 style="margin: 0 0 8px; font-size: 18px; font-weight: 600">Notificaciones</h2>
+<template data-scfor list="{{prefs}}" as="p" hint-placeholder-count="3">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid #F0EBE2"><div><div style="font-size: 14px; font-weight: 500">{{p.h}}</div><div style="font-size: 12px; color: #7A7F72">{{p.s}}</div></div><button type="button" onClick="{{p.toggle}}" aria-label="{{p.h}}" style="{{p.switchStyle}}"><span style="{{p.knobStyle}}"></span></button></div>
+</template>
+</div>
+</section>
+</template>
+
+<template data-scif value="{{toast}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="position: fixed; right: 26px; bottom: 26px; z-index: 40; background: #FFFFFF; border-radius: 20px; padding: 14px 16px; display: flex; gap: 12px; align-items: center; box-shadow: 0 20px 50px rgba(35,39,31,.2); animation: hxToast .35s ease both; max-width: 360px">
+<span style="width: 42px; height: 42px; border-radius: 14px; background: #5D6B4F; display: flex; align-items: center; justify-content: center; flex: none"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></span>
+<div><div style="font-size: 14px; font-weight: 600">Nueva reserva</div><div style="font-size: 13px; color: #7A7F72">{{toastText}}</div></div>
+</div>
+</template>
+</main>
+</div>
+</template>
+<script>var BLOB = {'f90384ca2ce7a34003531f2191fcf5c9':'assets/logo.png','c86e9923569e494e9149d8e2b5df3310':'assets/logo_light.png','97eb602b7cc3eb1532f19d2bbcc7fc2f':'assets/room_sencilla.jpg','8672be27369ef1097ce20b3390267d9c':'assets/room_doble.jpg','88310d9fb6d46df6dcc3b399a1529477':'assets/room_suite.jpg','b596214c219ed86f0075679e5d4d4be5':'assets/suite_living.jpg','f5339215835eaffc00ffcbc20d0d31d9':'assets/suite_kitchen.jpg','6198babc0cc1b1a6132fc072092178ed':'assets/dorm1.jpg','28ec61cd9dc456bf72a0c96f936a1f25':'assets/dorm2.jpg','f7d545b57091bc788324b68dad63691f':'assets/lobby.jpg','d4316b278936b35d54a2a28edbe1b056':'assets/pool_garden.jpg','55ef4c808fcce2954576afffcac00e93':'assets/pool_garden2.jpg','4c325f1d9081fe6040f27e34958307ae':'assets/rooftop_sunset.jpg','82d4815ed6a1defddcb7f79d7ca7650f':'assets/rooftop_night.jpg','970ae994b18111b2cc9ccf3a92fd3a0a':'assets/kitchen.jpg','4288351dd9fe5f8087343855bd0dc1f3':'assets/palapa.jpg','d995cb17ed170d64471dbf3d47cfd1e2':'assets/starfish_art.jpg','8b946187928a6419641124e0affd5d10':'assets/mural.jpg','417eb4f934c4329117265a140be6cfc2':'assets/room_twin.jpg','8a819f4a4ef854ce6e93263019a34270':'assets/rooftop_day.jpg','ca6a47c9e082b1ec313af46529cb82d2':'assets/v_pool.jpg','8ded08430e7f586674d8752dd3c70957':'assets/v_rooftop.jpg','21a62fd1ab19e269f821a103f8a3f013':'assets/v_sunset.jpg','d1a611bb9605f70a96c2887b97e213e1':'assets/v_kitchen.jpg','37d8fc1bae766100104bf9b060a193f0':'assets/v_bed.jpg','1583dc87eff412809ff5c54691b4ffbe':'assets/v_pool2.jpg','e0c3734b18d851979101e45b627fa6a6':'assets/v_table.jpg','55a9b94123fd46ea42c5981d6f926b7a':'assets/bath.jpg','ae850bd888a108d6c8e236f979e40ade':'assets/shower.jpg','12f37e8d5edf4e56d8c3ba48ef84a816':'assets/towels.jpg','a51f59fd56786befc04a79b565bc7eb8':'assets/room_doble2.jpg','a6581293cb586978d6777723c52104bf':'assets/room_garden.jpg','c26bfda1da955ec281675dba11723a47':'assets/room_twin2.jpg','e13de61a4f511e760d803ab8b5d25aaa':'assets/room_wide.jpg','dbb4892ace937d0bc1d16778ad6a2e45':'assets/tour.mp4','511c514dcb037bb5476e9f6f79d0fd3a':'assets/map_hostelito.jpg'};</script>
+<script type="text/plain" id="logic">
+class Component extends DCLogic {
+  constructor(p){
+    super(p);
+    this.state = {
+      view: 'home', filter: 'all', toast: false, toastText: '',
+      prices: { sencilla: 850, doble: 950, suite: 1250, dorm: 350 },
+      avail: { sencilla: true, doble: true, suite: true, dorm: true },
+      prefs: { sound: true, mail: false, daily: true },
+      bookings: [
+        { id: 1, name: 'Laura Méndez', from: 'CDMX', guests: '2 personas', room: 'Doble', dates: '18 – 21 dic', total: 2850, status: 'new' },
+        { id: 2, name: 'Tom Becker', from: 'Alemania', guests: '1 persona', room: 'Dormitorio', dates: '6 – 10 dic', total: 1400, status: 'new' },
+        { id: 3, name: 'Sofía y Marco', from: 'Italia', guests: '2 personas', room: 'Suite', dates: '9 – 16 dic', total: 8750, status: 'confirmed' },
+        { id: 4, name: 'Jake Miller', from: 'EE. UU.', guests: '3 personas', room: 'Doble', dates: '12 – 14 dic', total: 2200, status: 'confirmed' },
+        { id: 5, name: 'Ana Ruiz', from: 'Mérida', guests: '1 persona', room: 'Sencilla', dates: '1 – 4 dic', total: 2550, status: 'done' },
+        { id: 6, name: 'Chloé Martin', from: 'Francia', guests: '1 persona', room: 'Dormitorio', dates: '28 nov – 3 dic', total: 1750, status: 'done' }
+      ]
+    };
+  }
+  componentWillUnmount(){ clearTimeout(this.tt); }
+  renderVals() {
+    const s = this.state;
+    const newCount = s.bookings.filter((b) => b.status === 'new').length;
+    const navItems = [
+      ['home','Inicio','M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z', true],
+      ['calendar','Calendario','M4 6h16v14H4zM4 10h16M8 3v4M16 3v4', false],
+      ['rooms','Habitaciones','M3 18V8M21 18v-5a3 3 0 0 0-3-3H10v8M3 14h18', false],
+      ['settings','Ajustes','M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z', false]
+    ];
+    const nav = navItems.map(([id, label, icon, hasBadge]) => ({ label, icon, badge: hasBadge && newCount > 0, badgeTxt: String(newCount), go: () => this.setState({ view: id }),
+      style: 'display:flex;align-items:center;gap:12px;border:none;cursor:pointer;border-radius:14px;padding:12px 14px;font-size:14px;font-weight:500;' + (s.view === id ? 'background:#23271F;color:#FFFFFF' : 'background:transparent;color:#5A5F55') }));
+    const titles = { home: 'Buenos días, Hostelito', calendar: 'Calendario', rooms: 'Habitaciones y precios', settings: 'Ajustes' };
+    const st = { new: ['Nueva', '#FBF0DC', '#7A4B0C', 'Confirmar'], confirmed: ['Confirmada', '#E6EADC', '#3F4A35', 'Completar'], done: ['Completada', '#F0EEE9', '#6A6E62', ''] };
+    const fl = [['all','Todas'],['new','Nuevas'],['confirmed','Confirmadas'],['done','Completadas']];
+    const filters = fl.map(([id, label]) => ({ label, go: () => this.setState({ filter: id }), style: 'border:none;cursor:pointer;border-radius:999px;padding:7px 13px;font-size:12px;font-weight:500;' + (s.filter === id ? 'background:#FFFFFF;color:#23271F;box-shadow:0 2px 6px rgba(0,0,0,.06)' : 'background:transparent;color:#7A7F72') }));
+    const avc = ['#5D6B4F','#B39B6E','#8FA07A','#C08A6A','#7C8A9A','#A6896B'];
+    const bookings = s.bookings.filter((b) => s.filter === 'all' || b.status === s.filter).map((b) => {
+      const z = st[b.status];
+      const ini = b.name.split(' ').filter((w) => w.length > 1).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
+      return { ...b, initials: ini, avatar: 'width:42px;height:42px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;color:#FFFFFF;font-size:14px;font-weight:600;background:' + avc[b.id % avc.length],
+        total: '$' + b.total.toLocaleString('en-US'), statusLbl: z[0], badge: 'flex:0 0 auto;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:600;background:' + z[1] + ';color:' + z[2],
+        canAct: b.status !== 'done', actLbl: z[3], act: () => this.setState({ bookings: s.bookings.map((x) => x.id === b.id ? { ...x, status: x.status === 'new' ? 'confirmed' : 'done' } : x) }) };
+    });
+    const rev = s.bookings.filter((b) => b.status !== 'new').reduce((a, b) => a + b.total, 0) + 61500;
+    const kpis = [
+      { label: 'Ingresos del mes', value: '$' + rev.toLocaleString('en-US'), delta: '+12%', spark: 'M2 28 L16 24 L30 26 L44 18 L58 20 L72 10 L88 6' },
+      { label: 'Reservas este mes', value: String(38 + s.bookings.length - 6), delta: '+8%', spark: 'M2 26 L16 22 L30 24 L44 16 L58 18 L72 12 L88 8' },
+      { label: 'Reservas directas', value: '46%', delta: '+5%', spark: 'M2 24 L16 26 L30 20 L44 22 L58 14 L72 14 L88 10' },
+      { label: 'Estancia promedio', value: '3.4 noches', delta: '−2%', spark: 'M2 14 L16 12 L30 16 L44 14 L58 18 L72 16 L88 20', down: true }
+    ].map((k) => ({ ...k, deltaStyle: 'font-size:12px;font-weight:600;border-radius:999px;padding:3px 9px;' + (k.down ? 'background:#F6E7DF;color:#8A4E2E' : 'background:#E6EADC;color:#3F4A35') }));
+    const occPct = 60;
+    const C = 2 * Math.PI * 62;
+    const arrivals = [
+      { t: '2:00 pm', n: 'Tom Becker', r: 'Dormitorio · cama 3' },
+      { t: '3:30 pm', n: 'Sofía y Marco', r: 'Suite 1 · 7 noches' },
+      { t: '4:00 pm', n: 'Lucía Herrera', r: 'Doble 2 · 2 personas' },
+      { t: '6:15 pm', n: 'Ben Carter', r: 'Sencilla 1 · ferry 6 pm' }
+    ];
+    const wd = ['S','D','L','M','M','J','V'];
+    const days = Array.from({ length: 14 }, (_, i) => ({ n: String(5 + i), w: wd[i % 7], style: 'text-align:center;padding:6px 0;border-radius:12px;' + (i === 0 ? 'background:#23271F;color:#FFFFFF' : '') }));
+    const colors = { c: ['#5D6B4F', '#FFFFFF'], n: ['#D9C49A', '#4A3A18'], o: ['#C9D3BE', '#33402A'] };
+    const rows = [
+      ['Sencilla 1', [[0,3,'Ana R.','c'],[5,4,'Ben C.','n'],[11,3,'Booking','o']]],
+      ['Sencilla 2', [[1,5,'Hostelworld','o'],[8,4,'Pedro L.','c']]],
+      ['Doble 1', [[2,3,'Jake M.','c'],[7,3,'Booking','o'],[13,1,'Laura','n']]],
+      ['Doble 2', [[0,2,'Lucía H.','c'],[4,6,'Familia Ortiz','c'],[12,2,'Laura M.','n']]],
+      ['Doble 3', [[3,4,'Booking','o'],[9,4,'Kim S.','c']]],
+      ['Suite 1', [[4,7,'Sofía y Marco','c'],[12,2,'Booking','o']]],
+      ['Suite 2', [[0,5,'Estancia mensual','c'],[6,3,'Nora P.','n']]],
+      ['Dormitorio (8)', [[0,1,'6/8','c'],[1,4,'Tom B. +5','c'],[5,3,'Hostelworld','o'],[8,6,'7/8 camas','c']]]
+    ];
+    const cal = rows.map(([name, bars], ri) => ({ name, dot: 'width:8px;height:8px;border-radius:50%;background:' + (ri < 2 ? '#B39B6E' : ri < 5 ? '#5D6B4F' : ri < 7 ? '#8FA07A' : '#C08A6A'),
+      bars: bars.map(([st0, len, label, c]) => ({ label, style: 'grid-row:1;grid-column:' + (st0 + 2) + ' / span ' + len + ';margin:7px 3px;border-radius:10px;padding:0 10px;display:flex;align-items:center;font-size:12px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:' + colors[c][0] + ';color:' + colors[c][1] })) }));
+    const sw = (on) => ({ switchStyle: 'width:46px;height:26px;border-radius:999px;border:none;cursor:pointer;position:relative;flex:none;transition:background .2s;background:' + (on ? '#5D6B4F' : '#DDD6C8'), knobStyle: 'position:absolute;top:3px;width:20px;height:20px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:left .2s;left:' + (on ? '23px' : '3px') });
+    const re = [['sencilla','Sencilla','assets/room_sencilla.jpg','2 habitaciones','1 cama matrimonial · +$150 persona extra','por noche'],['doble','Doble','assets/room_doble.jpg','3 habitaciones','2 camas matrimoniales · +$150 persona extra','por noche'],['suite','Suite','assets/room_suite.jpg','2 suites','Cocina, refrigerador, TV · +$150 persona extra','por noche'],['dorm','Dormitorio','assets/dorm1.jpg','8 camas','Precio por persona · toalla $50','por persona']];
+    const roomEdit = re.map(([id, name, img, units, note, unit]) => ({ name, img, units, note, unit: 'MXN ' + unit, priceLbl: '$' + s.prices[id].toLocaleString('en-US'),
+      availLbl: s.avail[id] ? 'Visible y reservable en la web' : 'Oculta en la web',
+      minus: () => this.setState({ prices: { ...s.prices, [id]: Math.max(0, s.prices[id] - 50) } }),
+      plus: () => this.setState({ prices: { ...s.prices, [id]: s.prices[id] + 50 } }),
+      toggle: () => this.setState({ avail: { ...s.avail, [id]: !s.avail[id] } }), ...sw(s.avail[id]) }));
+    const pf = [['sound','Sonido con cada reserva nueva','En el panel y en el celular'],['mail','Resumen por correo','Cada mañana a las 8:00'],['daily','Recordatorio de llegadas','Lista de check-ins del día']];
+    const prefs = pf.map(([id, h, sub]) => ({ h, s: sub, toggle: () => this.setState({ prefs: { ...s.prefs, [id]: !s.prefs[id] } }), ...sw(s.prefs[id]) }));
+    const names = ['Valeria Torres', 'Liam O’Brien', 'Camila Rojas', 'Noah Fischer'];
+    const simulate = () => {
+      const nm = names[s.bookings.length % names.length];
+      const nb = { id: Date.now() % 1000, name: nm, from: 'Web', guests: '2 personas', room: 'Doble', dates: '20 – 23 dic', total: 2850, status: 'new' };
+      this.setState({ bookings: [nb, ...s.bookings], toast: true, toastText: nm + ' · Doble · 20 – 23 dic', filter: 'all', view: 'home' });
+      clearTimeout(this.tt); this.tt = setTimeout(() => this.setState({ toast: false }), 3800);
+    };
+    return {
+      nav, title: titles[s.view], newCount: String(newCount), kpis, filters, bookings, arrivals, days, cal, roomEdit, prefs, simulate,
+      occ: occPct + '%', occSub: '9 de 15 espacios', dash: (C * occPct / 100).toFixed(1) + ' ' + C.toFixed(1),
+      isHome: s.view === 'home', isCalendar: s.view === 'calendar', isRooms: s.view === 'rooms', isSettings: s.view === 'settings',
+      toast: s.toast, toastText: s.toastText
+    };
+  }
+}
+</script>
+<script>mountDC('tpl','logic','app');</script>
+</body>
+</html>
